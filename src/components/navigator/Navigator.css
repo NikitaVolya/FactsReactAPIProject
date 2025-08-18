@@ -1,0 +1,33 @@
+
+.mainNav {
+  display: flex;
+  gap: 20px;
+  padding: 12px 20px;
+  background-color: #1e1e1e;
+  margin-bottom: 10px;
+}
+
+.mainNav a {
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 5px 14px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.disableLink {
+  color: #999;
+  pointer-events: none; 
+  background-color: #2d2d2d;
+}
+
+.enableLink {
+  color: white;
+  background-color: #007acc;
+}
+
+.enableLink:hover {
+  background-color: #005f99;
+  color: #fff;
+}

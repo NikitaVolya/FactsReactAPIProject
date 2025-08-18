@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import NewFact from "./NewFact";
 import FactsContainer from "./FactContainer";
+import Navigator from "../navigator/Navigator";
 
 import "./Facts.css"
 
@@ -11,9 +12,7 @@ function FactsPage() {
     const [bgColor, setBGColor] = useState("white");
     const [fontColor, setFontColor] = useState("black");
     const [fontSize, setFontSize] = useState(12);
-    const [containerStyle, setContainerStyle] = useState({
-        fontSize: fontSize, color: fontColor
-    })
+    const [currentFontSize, setCurrentFornSize] = useState(12);
 
     const [facts, setFacts] = useState([]);
 
@@ -26,13 +25,14 @@ function FactsPage() {
     const OnSubmit = (e) => {
         e.preventDefault();
 
-        document.body.style = `background: ${bgColor}; font-size: ${fontSize}px`;
-        setContainerStyle(oldStyle => {return {...oldStyle, color: fontColor}});
+        setFontSize(currentFontSize);
+
+        document.body.style = `background: ${bgColor}; color: ${fontColor}`;
     }
 
     return <>
-        
-        <div style={containerStyle} className="facts-container">
+        <Navigator currentPage={"/facts"}/>
+        <div className="facts-container">
             <form onSubmit={OnSubmit} className="style-form">
                 <label>Background color</label>
                 <input 
@@ -44,16 +44,14 @@ function FactsPage() {
                 <label>Text color</label>
                 <input 
                 type="text" 
-                name="fontColor"
                 value={fontColor}
                 onChange={(e) => setFontColor(e.target.value)}
                 placeholder="Text color"/>
                 <label>Text Size</label>
                 <input 
                 type="number"
-                fontSize={fontSize}
-                value={fontSize}
-                onChange={(e) => setFontSize(e.target.value)}
+                value={currentFontSize}
+                onChange={(e) => setCurrentFornSize(e.target.value)}
                 placeholder="Text Size"/>
                 <button type="submit">Save</button>
             </form>
